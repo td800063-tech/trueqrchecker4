@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宿題提出チェックアプリ</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- ライブラリ読み込み -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- サイドバー / コントロールパネル -->
+    <aside class="sidebar">
+      <header class="header">
+        <h1>宿題チェッカー</h1>
+        <div class="input-group">
+          <label for="homeworkName">提出物名</label>
+          <div style="display:flex; gap:5px; flex-direction:column;">
+            <select id="homeworkName" style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem;">
+              <!-- JSで動的に追加 -->
+            </select>
+            <input type="text" id="homeworkNameOther" placeholder="内容を入力..." style="display:none;" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="submitDate">日付</label>
+          <input type="date" id="submitDate" />
+        </div>
+      </header>
+
+      <div class="camera-section">
+        <div class="camera-controls">
+          <label for="cameraSelect">カメラ切替</label>
+          <select id="cameraSelect">
+            <option value="">読込中...</option>
+          </select>
+        </div>
+        <div id="reader" class="camera-preview"></div>
+        <button id="resetScanBtn" class="btn btn-secondary mt-10">連続読み取りリセット</button>
+      </div>
+
+      <div class="actions">
+        <button id="exportCsvBtn" class="btn btn-primary">CSVダウンロード</button>
+        <button id="settingsBtn" class="btn btn-secondary">名簿設定・QR印刷</button>
+      </div>
+    </aside>
+
+    <!-- メインコンテンツ / 名簿グリッド (3x12) -->
+    <main class="main-content">
+      <div id="rosterGrid" class="roster-grid">
+        <!-- JSで動的に35名分生成 -->
+      </div>
+    </main>
+  </div>
+
+  <!-- モーダル：設定・QRコード印刷 -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>名簿設定・QRコード印刷</h2>
+        <button id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-general" style="margin-bottom: 20px;">
+          <div style="display:flex; gap:20px;">
+            <div class="input-group" style="flex:1;">
+              <label for="classSizeInput">クラス人数 (表示マス数)</label>
+              <input type="number" id="classSizeInput" min="1" max="100" />
+            </div>
+            <div class="input-group" style="flex:2;">
+              <label for="hwOptionsInput">提出物リスト (カンマ区切り)</label>
+              <input type="text" id="hwOptionsInput" placeholder="音読,漢字,計算,その他" />
+            </div>
+          </div>
+          <hr style="margin: 10px 0; border: none; border-top: 1px solid var(--border-color);">
+        </div>
+        <div class="settings-grid">
+          <!-- 左側：名簿入力 -->
+          <div class="names-editor">
+            <h3>児童名編集</h3>
+            <div id="namesList" class="names-list">
+              <!-- JSで動的に入力欄を生成 -->
+            </div>
+            <button id="saveNamesBtn" class="btn btn-primary mt-10">保存</button>
+          </div>
+          <!-- 右側：QRプレビュー・印刷 -->
+          <div class="qr-preview-section">
+            <h3>QRコード一覧</h3>
+            <button id="printQrBtn" class="btn btn-primary mb-10">この一覧を印刷する</button>
+            <div id="qrList" class="qr-list">
+              <!-- JSで動的にQR画像を生成 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
